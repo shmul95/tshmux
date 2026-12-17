@@ -1,4 +1,4 @@
-{ tmuxPluginSensible, tmuxPluginContinuum, tmuxPluginYank, tmuxPluginNavigator, tmuxPluginResurrect }:
+{ tmuxPluginSensible, tmuxPluginContinuum, tmuxPluginYank, tmuxPluginResurrect }:
 
 { config, lib, pkgs, ... }:
 
@@ -15,7 +15,6 @@ let
       tmuxPluginSensible
       tmuxPluginContinuum
       tmuxPluginYank
-      tmuxPluginNavigator
       tmuxPluginResurrect;
   };
 
@@ -43,7 +42,6 @@ let
     tmuxPluginSensible = "sensible.tmux";
     tmuxPluginContinuum = "continuum.tmux";
     tmuxPluginYank = "yank.tmux";
-    tmuxPluginNavigator = "vim-tmux-navigator.tmux";
     tmuxPluginResurrect = "resurrect.tmux";
   };
 

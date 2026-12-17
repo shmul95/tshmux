@@ -20,10 +20,6 @@
       url = "github:tmux-plugins/tmux-yank";
       flake = false;
     };
-    tmuxPluginNavigator = {
-      url = "github:christoomey/vim-tmux-navigator";
-      flake = false;
-    };
     tmuxPluginResurrect = {
       url = "github:tmux-plugins/tmux-resurrect";
       flake = false;
@@ -39,7 +35,6 @@
           tmuxPluginSensible
           tmuxPluginContinuum
           tmuxPluginYank
-          tmuxPluginNavigator
           tmuxPluginResurrect;
       };
     in {
@@ -107,7 +102,6 @@
           tmuxPluginSensible
           tmuxPluginContinuum
           tmuxPluginYank
-          tmuxPluginNavigator
           tmuxPluginResurrect;
       };
     };
