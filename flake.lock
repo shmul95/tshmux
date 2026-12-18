@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1764194569,
+        "narHash": "sha256-iUM9ktarEzThkayyZrzQ7oycPshAY2XRQqVKz0xX/L0=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "9651819d75f6c7ffaf8a9227490ac704f29659f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "9651819d75f6c7ffaf8a9227490ac704f29659f0",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1764242076,
@@ -18,12 +39,14 @@
     },
     "root": {
       "inputs": {
+        "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "tmuxPluginContinuum": "tmuxPluginContinuum",
         "tmuxPluginResurrect": "tmuxPluginResurrect",
         "tmuxPluginSensible": "tmuxPluginSensible",
         "tmuxPluginTpm": "tmuxPluginTpm",
-        "tmuxPluginYank": "tmuxPluginYank"
+        "tmuxPluginYank": "tmuxPluginYank",
+        "vigil": "vigil"
       }
     },
     "tmuxPluginContinuum": {
@@ -103,6 +126,26 @@
       "original": {
         "owner": "tmux-plugins",
         "repo": "tmux-yank",
+        "type": "github"
+      }
+    },
+    "vigil": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797571916,
+        "narHash": "sha256-QoOBpboufl04bA2qE2PghE//QYRQaRdrwI23shd2hsA=",
+        "owner": "shmul95",
+        "repo": "vigil.tmux",
+        "rev": "6c36fecb49e8b8a118c0cb23dc8416b34f624a70",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shmul95",
+        "repo": "vigil.tmux",
         "type": "github"
       }
     }

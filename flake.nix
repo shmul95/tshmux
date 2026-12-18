@@ -24,6 +24,17 @@
       url = "github:tmux-plugins/tmux-resurrect";
       flake = false;
     };
+
+    vigil = {
+      url = "github:shmul95/vigil.tmux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Checks-only: home-manager evaluation harness for tests/.
+    home-manager = {
+      url = "github:nix-community/home-manager/9651819d75f6c7ffaf8a9227490ac704f29659f0"; # rev matching the locked nixpkgs date
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, ... }:
@@ -103,6 +114,16 @@
           tmuxPluginContinuum
           tmuxPluginYank
           tmuxPluginResurrect;
+        vigilModule = inputs.vigil.homeManagerModules.default;
       };
+
+      checks = forEachSystem (system:
+        let pkgs = import nixpkgs { inherit system; };
+        in {
+          vigil-tree = import ./tests/vigil-tree.nix {
+            inherit pkgs self;
+            home-manager = inputs.home-manager;
+          };
+        });
     };
 }

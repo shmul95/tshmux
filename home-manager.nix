@@ -1,6 +1,6 @@
-{ tmuxPluginSensible, tmuxPluginContinuum, tmuxPluginYank, tmuxPluginResurrect }:
+{ tmuxPluginSensible, tmuxPluginContinuum, tmuxPluginYank, tmuxPluginResurrect, vigilModule }:
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, options, ... }:
 
 let
   inherit (lib) concatStringsSep mkEnableOption mkIf mkOption optionalString types optional;
@@ -136,8 +136,14 @@ let
 
   installedPackage = if cfg.setAsDefaultTmux then tshmuxDefaultPackage else tshmuxScript;
 in {
+  # Child options always exist (unconditional import); the child module itself
+  # cascades on programs.tshmux.enable.
+  imports = [ vigilModule ];
+
   options.programs.tshmux = {
     enable = mkEnableOption "tshmux Home Manager integration";
+
+    vigil.enable = mkEnableOption "vigil.tmux attention router";
 
     installPackage = mkOption {
       type = types.bool;
@@ -239,8 +245,15 @@ in {
     };
   };
 
-  config = mkIf cfg.enable {
-    home.file.".tmux.conf".source = generatedTmuxConf;
-    home.packages = optional cfg.installPackage installedPackage;
-  };
+  config = lib.mkMerge [
+    (mkIf cfg.enable {
+      home.file.".tmux.conf".source = generatedTmuxConf;
+      home.packages = optional cfg.installPackage installedPackage;
+    })
+    # Bridge (sanctioned intermediate mkDefault): outside mkIf cfg.enable so a
+    # disabled parent still resolves the child to false.
+    (lib.optionalAttrs (options.programs ? "vigil-tmux") {
+      programs."vigil-tmux".enable = lib.mkDefault (cfg.enable && cfg.vigil.enable);
+    })
+  ];
 }
