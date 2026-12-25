@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798184253,
-        "narHash": "sha256-mP8g0c5jlamJGhPSaIPA04paDfjgwzEFFDzYRL0suHQ=",
+        "lastModified": 1798184373,
+        "narHash": "sha256-hfq169GiJTeFbr3OeORqj+xjB/JCn0Kzw6Uy0ChX148=",
         "owner": "shmul95",
         "repo": "vigil.tmux",
-        "rev": "076416996613343eab84e2b9f6056646611562b7",
+        "rev": "cef031a532dbb661c2553900f4791c5e3c65a35a",
         "type": "github"
       },
       "original": {
